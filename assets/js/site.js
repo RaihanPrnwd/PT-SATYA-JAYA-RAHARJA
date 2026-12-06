@@ -155,6 +155,124 @@
         }
       }
     });
+
+    // 6. Tab / Multi-View Routing per Navbar Item
+    // ponytail: hash-based view map in single HTML; split into separate HTML files if SSR/per-page SEO needed
+    const PAGE_MAP = {
+      beranda: ["beranda"],
+      tentang: ["tentang", "visi-misi", "organisasi", "peralatan", "client-partner", "lokasi"],
+      layanan: ["layanan"],
+      pengalaman: ["pengalaman"],
+      legalitas: ["legalitas", "dokumen"],
+      kontak: ["kontak", "lokasi"]
+    };
+    const ALIAS_MAP = {
+      "client-partner": "tentang",
+      "visi-misi": "tentang",
+      organisasi: "tentang",
+      peralatan: "tentang",
+      lokasi: "tentang",
+      "layanan-hunian": "layanan",
+      "layanan-komersial": "layanan",
+      "layanan-renovasi": "layanan",
+      "layanan-interior": "layanan",
+      "layanan-paket": "layanan",
+      "layanan-pembayaran": "layanan",
+      "dokumentasi-video": "pengalaman",
+      dokumen: "legalitas"
+    };
+    const SERVICE_HASH_CAT = {
+      "layanan-hunian": "hunian",
+      "layanan-komersial": "komersial",
+      "layanan-renovasi": "renovasi",
+      "layanan-interior": "interior",
+      "layanan-paket": "paket",
+      "layanan-pembayaran": "pembayaran"
+    };
+    const allSections = Array.from(document.querySelectorAll("main > section[id]"));
+    const serviceCards = Array.from(document.querySelectorAll("#servicesGrid .service-pro-card[data-cat]"));
+    const servicesGridEl = byId("servicesGrid");
+    const paymentSchemeBlock = byId("skemaPembayaranKonstruksi");
+    const paketDesainBlock = byId("paketDesainBlock");
+    const serviceFilterBtns = Array.from(document.querySelectorAll("#serviceFilterBar [data-service-cat]"));
+
+    function filterServiceCategory(cat) {
+      const targetCat = cat || "semua";
+      serviceCards.forEach(function (card) {
+        card.hidden = targetCat !== "semua" && card.getAttribute("data-cat") !== targetCat;
+      });
+      if (servicesGridEl) {
+        servicesGridEl.hidden = targetCat === "paket" || targetCat === "pembayaran";
+      }
+      if (paymentSchemeBlock) {
+        paymentSchemeBlock.hidden = targetCat !== "semua" && targetCat !== "pembayaran";
+      }
+      if (paketDesainBlock) {
+        paketDesainBlock.hidden = targetCat !== "semua" && targetCat !== "paket";
+      }
+      serviceFilterBtns.forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-service-cat") === targetCat);
+      });
+    }
+
+    serviceFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterServiceCategory(btn.getAttribute("data-service-cat"));
+      });
+    });
+
+    function applyPageView(rawHashArg) {
+      const rawHash = (typeof rawHashArg === "string" ? rawHashArg : (window.location.hash || "#beranda")).replace(/^#/, "");
+      const pageKey = PAGE_MAP[rawHash] ? rawHash : (ALIAS_MAP[rawHash] || "beranda");
+      const visibleIds = PAGE_MAP[pageKey];
+
+      allSections.forEach(function (sec) {
+        sec.hidden = !visibleIds.includes(sec.id);
+      });
+
+      if (SERVICE_HASH_CAT[rawHash]) {
+        filterServiceCategory(SERVICE_HASH_CAT[rawHash]);
+      } else if (rawHash === "layanan") {
+        filterServiceCategory("semua");
+      }
+
+      document.querySelectorAll(".nav-link, .drawer-link").forEach(function (link) {
+        const href = (link.getAttribute("href") || "").replace(/^#/, "");
+        const linkKey = PAGE_MAP[href] ? href : ALIAS_MAP[href];
+        link.classList.toggle("is-active", linkKey === pageKey && href === pageKey);
+      });
+
+      if (servicesDropdown) servicesDropdown.classList.toggle("is-active", pageKey === "layanan");
+      if (drawerDropdown) drawerDropdown.classList.toggle("is-active", pageKey === "layanan");
+
+      if (servicesDropdown && servicesDropdown.classList.contains("is-open")) {
+        servicesDropdown.classList.remove("is-open");
+        if (desktopDropdownTrigger) desktopDropdownTrigger.setAttribute("aria-expanded", "false");
+      }
+
+      const targetEl = (rawHash !== pageKey && !SERVICE_HASH_CAT[rawHash]) ? byId(rawHash) : null;
+      if (targetEl && !targetEl.hidden) {
+        targetEl.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    }
+
+    document.addEventListener("click", function (e) {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
+      if (!href || href === "#") return;
+      if (window.location.hash === href) {
+        e.preventDefault();
+        applyPageView(href);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      applyPageView();
+    });
+    applyPageView();
   }
 
   /* --------------------------------------------------------------------------
@@ -1565,11 +1683,180 @@
   }
 
   /* --------------------------------------------------------------------------
+     8. Project Video Documentation Gallery & Lightbox
+     -------------------------------------------------------------------------- */
+  function initVideoGallery() {
+    const grid = byId("videoDocsGrid");
+    const filterBar = byId("videoFilterBar");
+    const loadMoreBtn = byId("videoLoadMore");
+    const modal = byId("videomodal");
+    const modalVideo = byId("modalvideo");
+    const modalCaption = byId("videomodalcaption");
+    const modalClose = byId("videomodalclose");
+    const modalPrev = byId("videomodalprev");
+    const modalNext = byId("videomodalnext");
+
+    if (!grid) return;
+
+    // ponytail: static 25-item catalog mapped to assets/pengalaman/; move to JSON if CMS added
+    const videos = [
+      { file: "rumah-kos-afrizal.mp4", title: "Pembangunan Rumah Kos 2 Lantai Afrizal", cat: "Konstruksi Baru", desc: "Jatinangor · Struktur & Finishing 28 Kamar" },
+      { file: "WhatsApp Video 2026-11-14 at 21.28.31.mp4", title: "Pekerjaan Struktur & Pembesian Kolom Utama", cat: "Struktur & Cor", desc: "Pemasangan tulangan besi ulir SNI & bekisting" },
+      { file: "WhatsApp Video 2026-11-14 at 21.28.34.mp4", title: "Pengecoran Dak Lantai Beton Bertulang", cat: "Struktur & Cor", desc: "Pemerataan beton ready-mix & pemadatan struktur" },
+      { file: "WhatsApp Video 2026-11-14 at 21.32.34.mp4", title: "Konstruksi Rangka Atap & Struktur Lantai 2", cat: "Konstruksi Baru", desc: "Pembangunan gedung hunian bertingkat presisi" },
+      { file: "WhatsApp Video 2026-11-14 at 21.32.37.mp4", title: "Renovasi Fasad & Plesteran Dinding Eksterior", cat: "Renovasi", desc: "Perataan acian dinding & profil arsitektural" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.05 (1).mp4", title: "Pemasangan Dinding Bata Ringan Presisi", cat: "Konstruksi Baru", desc: "Penyusunan dinding partisi lantai 2 gedung" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.05.mp4", title: "Perkuatan Pondasi Tapak & Sloof Beton", cat: "Struktur & Cor", desc: "Fabrikasi besi pondasi bangunan bertingkat" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.06 (1).mp4", title: "Renovasi Interior & Rangka Plafon Hollow", cat: "Renovasi", desc: "Instalasi rangka plafon drop-ceiling & jalur MEP" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.06 (2).mp4", title: "Pembesian Balok Gantung & Ring Balk", cat: "Struktur & Cor", desc: "Pengikatan sengkang besi struktur tahan gempa" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.06 (3).mp4", title: "Pembangunan Unit Hunian Residensial 2 Lantai", cat: "Konstruksi Baru", desc: "Progres fisik struktur utama & fasad depan" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.06.mp4", title: "Pekerjaan Bekisting & Perancah Scaffolding", cat: "Struktur & Cor", desc: "Persiapan pengecoran plat lantai gedung" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.07 (1).mp4", title: "Finishing Lantai Granit & Keramik Presisi", cat: "Renovasi", desc: "Pemasangan penutup lantai dengan laser level" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.07 (2).mp4", title: "Konstruksi Fasilitas Komersial & Ruang Usaha", cat: "Konstruksi Baru", desc: "Pekerjaan dinding, bukaan ventilasi & utilitas" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.07.mp4", title: "Pengecoran Kolom Praktis & Balok Lintel", cat: "Struktur & Cor", desc: "Penguatan bukaan kusen pintu dan jendela" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.08 (1).mp4", title: "Rehabilitasi Atap & Waterproofing Dak Beton", cat: "Renovasi", desc: "Pelapisan membran anti-bocor & uji genangan" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.08 (2).mp4", title: "Pembangunan Struktur Tangga Beton Bertulang", cat: "Struktur & Cor", desc: "Pembesian & bekisting tangga akses lantai 2" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.08.mp4", title: "Renovasi Total Ruang Dalam & Tata Cahaya", cat: "Renovasi", desc: "Pembaruan tata ruang interior & pengecatan dasar" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.09 (1).mp4", title: "Pekerjaan Galian Pondasi & Urugan Lahan", cat: "Konstruksi Baru", desc: "Pematangan lahan proyek siap bangun" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.09 (2).mp4", title: "Fabrikasi & Erection Rangka Baja Konstruksi", cat: "Struktur & Cor", desc: "Pengelasan sambungan struktur kanopi & atap" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.09.mp4", title: "Pemasangan Kusen Aluminium & Partisi Kaca", cat: "Renovasi", desc: "Instalasi bukaan fasad modern kedap suara" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.10 (1).mp4", title: "Progres Pembangunan Gedung Yayasan & Kelas", cat: "Konstruksi Baru", desc: "Struktur ruang belajar dengan sirkulasi optimal" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.10 (2).mp4", title: "Pekerjaan Instalasi Pemipaan & Sanitasi MEP", cat: "Konstruksi Baru", desc: "Jalur air bersih, air kotor & drainase tertutup" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.10 (3).mp4", title: "Pengecoran Plat Lantai & Pemadatan Vibrator", cat: "Struktur & Cor", desc: "Kontrol mutu beton bebas keropos (honeycomb)" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.10.mp4", title: "Finishing Eksterior & Pengecatan Weathercoat", cat: "Renovasi", desc: "Perlindungan dinding luar tahan cuaca ekstrem" },
+      { file: "WhatsApp Video 2026-11-14 at 21.33.11.mp4", title: "Inspeksi Akhir & Serah Terima Pekerjaan", cat: "Konstruksi Baru", desc: "Pemeriksaan kualitas finishing bersama tim teknis" }
+    ];
+
+    const PAGE_SIZE = 8;
+    let activeCat = "Semua";
+    let visibleCount = PAGE_SIZE;
+    let filteredList = videos;
+    let currentModalIdx = 0;
+
+    function getVideoUrl(fileName) {
+      return ASSETS_PATH + "pengalaman/" + encodeURIComponent(fileName) + "#t=0.1";
+    }
+
+    function renderGrid() {
+      filteredList = activeCat === "Semua" ? videos : videos.filter(function (v) { return v.cat === activeCat; });
+      const slice = filteredList.slice(0, visibleCount);
+      grid.replaceChildren();
+
+      slice.forEach(function (item, idx) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "video-doc-card";
+        card.setAttribute("aria-label", "Putar video " + item.title);
+        card.innerHTML = `
+          <div class="video-doc-thumb">
+            <span class="video-doc-cat">${item.cat}</span>
+            <video preload="metadata" muted playsinline webkit-playsinline src="${getVideoUrl(item.file)}"></video>
+            <span class="video-play-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+          </div>
+          <div class="video-doc-body">
+            <strong>${item.title}</strong>
+            <small>${item.desc}</small>
+          </div>
+        `;
+        card.addEventListener("click", function () {
+          openVideoModal(idx);
+        });
+        grid.appendChild(card);
+      });
+
+      if (loadMoreBtn) {
+        const remaining = filteredList.length - slice.length;
+        loadMoreBtn.hidden = remaining <= 0;
+        if (remaining > 0) {
+          loadMoreBtn.textContent = "Muat Lebih Banyak Video (" + remaining + " lagi)";
+        }
+      }
+    }
+
+    function openVideoModal(idx) {
+      if (!modal || !modalVideo || !filteredList.length) return;
+      currentModalIdx = (idx + filteredList.length) % filteredList.length;
+      const item = filteredList[currentModalIdx];
+      modalVideo.src = ASSETS_PATH + "pengalaman/" + encodeURIComponent(item.file);
+      if (modalCaption) {
+        modalCaption.textContent = item.title + " — " + item.cat + " (" + (currentModalIdx + 1) + "/" + filteredList.length + ")";
+      }
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalVideo.play().catch(function () {});
+    }
+
+    function closeVideoModal() {
+      if (!modal || !modalVideo) return;
+      modalVideo.pause();
+      modalVideo.removeAttribute("src");
+      modalVideo.load();
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    }
+
+    if (filterBar) {
+      filterBar.querySelectorAll(".video-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBar.querySelectorAll(".video-filter-btn").forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          activeCat = btn.getAttribute("data-filter") || "Semua";
+          visibleCount = PAGE_SIZE;
+          renderGrid();
+        });
+      });
+    }
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", function () {
+        visibleCount += PAGE_SIZE;
+        renderGrid();
+      });
+    }
+
+    if (modalClose) modalClose.addEventListener("click", closeVideoModal);
+    if (modalPrev) {
+      modalPrev.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openVideoModal(currentModalIdx - 1);
+      });
+    }
+    if (modalNext) {
+      modalNext.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openVideoModal(currentModalIdx + 1);
+      });
+    }
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeVideoModal();
+      });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!modal || !modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeVideoModal();
+      else if (e.key === "ArrowLeft") openVideoModal(currentModalIdx - 1);
+      else if (e.key === "ArrowRight") openVideoModal(currentModalIdx + 1);
+    });
+
+    renderGrid();
+  }
+
+  /* --------------------------------------------------------------------------
      Initialize All Modules
      -------------------------------------------------------------------------- */
   initYear();
   initNavigation();
   initDocuments();
+  initVideoGallery();
   initSmartConsultationForm();
   initChat();
   initActivityToast();
