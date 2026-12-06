@@ -7302,3 +7302,260 @@ body {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Comprehensive Multi-Device Responsive System
+   (Large Desktop >=1440px, Laptop <=1180px, Tablet <=1024px/900px,
+    Mobile <=768px, Compact Mobile <=480px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1440px) {
+  .wrap {
+    width: min(1240px, calc(100% - 64px));
+  }
+}
+
+/* Laptop / Compact Desktop (prevent navbar wrap) */
+@media (max-width: 1180px) {
+  .nav-wrap {
+    gap: 12px;
+  }
+
+  .nav-desktop {
+    gap: 2px;
+    font-size: 13px;
+  }
+
+  .nav-link,
+  .nav-dropdown-trigger {
+    padding: 7px 9px;
+    white-space: nowrap;
+  }
+
+  .btn-nav-cta {
+    padding: 9px 15px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .brand-text strong {
+    font-size: 13.5px;
+  }
+}
+
+/* Tablet Landscape & Portrait (<= 1024px) */
+@media (max-width: 1024px) {
+  .beranda-page .hero-grid {
+    grid-template-columns: 1fr 0.92fr;
+    gap: 32px;
+    padding: 52px 0;
+  }
+
+  .beranda-page .hero h1 {
+    font-size: clamp(30px, 4.2vw, 44px);
+    letter-spacing: -1.2px;
+  }
+
+  .home-about-band .about-grid {
+    gap: 36px;
+  }
+
+  .home-band {
+    padding: 56px 0;
+  }
+
+  .service-filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .service-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .service-filter-bar .video-filter-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Tablet Portrait (<= 900px) */
+@media (max-width: 900px) {
+  .beranda-page .hero {
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #eaf5ed 55%);
+  }
+
+  .beranda-page .hero-grid,
+  .home-about-band .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .beranda-page .hero-photo-clean {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .home-about-band .about-image {
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .home-about-band .about-image img {
+    height: auto;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .org-branches-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 0;
+  }
+}
+
+/* Mobile Devices (<= 768px) */
+@media (max-width: 768px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  .beranda-page .hero h1 {
+    font-size: clamp(28px, 7.6vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin: 14px 0;
+  }
+
+  .beranda-page .lead {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .beranda-page .actions {
+    margin: 22px 0 18px;
+  }
+
+  .beranda-page .proof {
+    gap: 10px 16px;
+    font-size: 12px;
+  }
+
+  .home-about-band {
+    padding: 48px 0;
+  }
+
+  .home-about-band .about-copy h2 {
+    font-size: clamp(24px, 6.2vw, 30px);
+    margin: 8px 0 12px;
+  }
+
+  .home-about-band .about-image::after {
+    left: -8px;
+    bottom: -8px;
+    border-left-width: 5px;
+    border-bottom-width: 5px;
+  }
+
+  .home-band {
+    padding: 46px 0;
+  }
+
+  .home-band-head h2 {
+    font-size: clamp(21px, 5.6vw, 26px);
+  }
+
+  .section-title,
+  .section-head h2 {
+    font-size: clamp(22px, 5.8vw, 28px);
+    letter-spacing: -0.6px;
+  }
+
+  .pkg-card {
+    padding: 24px 20px;
+  }
+
+  .payment-scheme-block {
+    margin-top: 32px;
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .step-progress {
+    gap: 6px;
+  }
+
+  .step-text {
+    font-size: 11px;
+  }
+
+  .doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* Compact Mobile (<= 480px) */
+@media (max-width: 480px) {
+  .wrap {
+    width: min(1180px, calc(100% - 24px));
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-text strong {
+    font-size: 12px;
+  }
+
+  .brand-text small {
+    font-size: 8.5px;
+  }
+
+  .beranda-page .actions {
+    flex-direction: column;
+  }
+
+  .beranda-page .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .home-about-band .about-image::after {
+    left: -5px;
+    bottom: -5px;
+  }
+
+  .step-progress .step-text {
+    display: none;
+  }
+
+  .chat-fab .fab-label {
+    display: none;
+  }
+
+  .chat-fab {
+    padding: 12px;
+    border-radius: 50%;
+  }
+
+  .doc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
