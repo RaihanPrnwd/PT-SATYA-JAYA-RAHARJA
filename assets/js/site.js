@@ -1015,56 +1015,66 @@
       return row;
     }
 
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     // Render In-Chat Interactive Consultation Form
     function createInChatForm() {
+      const uid = "icf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
       const card = document.createElement("div");
       card.className = "in-chat-form-card";
 
-      card.innerHTML = `
-        <div class="form-card-head">
-          <strong>📋 Form Konsultasi & Survei Cepat</strong>
-          <span>Respon Cepat</span>
-        </div>
-        <form class="in-chat-form-inner" autocomplete="off">
-          <div class="chat-form-group" data-field="name">
-            <label for="icfName">Nama Lengkap / Instansi *</label>
-            <input type="text" id="icfName" class="chat-form-input" placeholder="Contoh: Bpk. Afrizal / Ibu Mega" required>
-            <span class="chat-form-err-msg">Mohon tuliskan nama Anda</span>
-          </div>
-
-          <div class="chat-form-group" data-field="service">
-            <label for="icfService">Jenis Pekerjaan Proyek *</label>
-            <select id="icfService" class="chat-form-select">
-              <option value="Bangun Rumah Tinggal / Hunian">Bangun Rumah Tinggal / Hunian</option>
-              <option value="Gedung Komersial & Perkantoran">Gedung Komersial & Perkantoran</option>
-              <option value="Renovasi & Tambah Lantai">Renovasi & Tambah Lantai</option>
-              <option value="Desain Interior & Eksterior">Desain Interior & Eksterior</option>
-              <option value="Fasilitas Dapur Sehat / Gudang">Fasilitas Dapur Sehat / Gudang</option>
-            </select>
-          </div>
-
-          <div class="chat-form-group" data-field="specs">
-            <label for="icfSpecs">Perkiraan Luas / Lokasi / Budget</label>
-            <input type="text" id="icfSpecs" class="chat-form-input" placeholder="Contoh: Luas ~150m² · Pondok Gede, Bekasi">
-          </div>
-
-          <div class="chat-form-group" data-field="phone">
-            <label for="icfPhone">Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="icfPhone" class="chat-form-input" placeholder="08xxxxxxxxxx" required>
-            <span class="chat-form-err-msg">Nomor WhatsApp tidak valid (contoh: 08123456789)</span>
-          </div>
-
-          <button type="submit" class="chat-form-submit-btn">
-            <span>Kirim Konsultasi ke WhatsApp Tim ↗</span>
-          </button>
-        </form>
-      `;
+      card.innerHTML = [
+        '<div class="form-card-head">',
+          '<strong>📋 Form Konsultasi Cepat</strong>',
+          '<span>Gratis Survei</span>',
+        '</div>',
+        '<form class="in-chat-form-inner" autocomplete="off" novalidate>',
+          '<div class="chat-form-group" data-field="name">',
+            '<label for="' + uid + '_name">Nama Lengkap / Instansi <span class="req">*</span></label>',
+            '<input type="text" id="' + uid + '_name" class="chat-form-input" placeholder="Contoh: Bpk. Afrizal / PT Maju Jaya" required>',
+            '<span class="chat-form-err-msg">Mohon tuliskan nama Anda</span>',
+          '</div>',
+          '<div class="chat-form-group" data-field="service">',
+            '<label for="' + uid + '_service">Jenis Pekerjaan Proyek <span class="req">*</span></label>',
+            '<select id="' + uid + '_service" class="chat-form-select">',
+              '<option value="Bangun Rumah Tinggal / Hunian">Bangun Rumah Tinggal / Hunian</option>',
+              '<option value="Gedung Komersial & Perkantoran">Gedung Komersial & Perkantoran</option>',
+              '<option value="Renovasi & Tambah Lantai">Renovasi & Tambah Lantai</option>',
+              '<option value="Desain Interior & Eksterior">Desain Interior & Eksterior</option>',
+              '<option value="Paket Desain Jasa Perencanaan">Paket Desain Jasa Perencanaan (30rb/50rb/75rb)</option>',
+              '<option value="Fasilitas Dapur Sehat / Gudang">Fasilitas Dapur Sehat / Gudang</option>',
+            '</select>',
+          '</div>',
+          '<div class="chat-form-group" data-field="specs">',
+            '<label for="' + uid + '_specs">Lokasi &amp; Perkiraan Luas / Budget</label>',
+            '<input type="text" id="' + uid + '_specs" class="chat-form-input" placeholder="Contoh: Depok · Luas ~150m²">',
+          '</div>',
+          '<div class="chat-form-group" data-field="phone">',
+            '<label for="' + uid + '_phone">Nomor WhatsApp Aktif <span class="req">*</span></label>',
+            '<input type="tel" id="' + uid + '_phone" class="chat-form-input" placeholder="08xxxxxxxxxx" required>',
+            '<span class="chat-form-err-msg">Nomor WhatsApp tidak valid (contoh: 08123456789)</span>',
+          '</div>',
+          '<button type="submit" class="chat-form-submit-btn">',
+            '<span>Kirim ke WhatsApp Tim SJR ↗</span>',
+          '</button>',
+        '</form>'
+      ].join("");
 
       const innerForm = card.querySelector(".in-chat-form-inner");
-      const nameInput = card.querySelector("#icfName");
-      const serviceSelect = card.querySelector("#icfService");
-      const specsInput = card.querySelector("#icfSpecs");
-      const phoneInput = card.querySelector("#icfPhone");
+      const nameInput = card.querySelector("#" + uid + "_name");
+      const serviceSelect = card.querySelector("#" + uid + "_service");
+      const specsInput = card.querySelector("#" + uid + "_specs");
+      const phoneInput = card.querySelector("#" + uid + "_phone");
+
+      [nameInput, phoneInput].forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          inp.closest(".chat-form-group").classList.remove("has-error");
+        });
+      });
 
       innerForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1103,18 +1113,23 @@
 
         // Lock form on success
         card.classList.add("is-submitted");
-        innerForm.querySelectorAll("input, select, button").forEach(el => el.disabled = true);
+        innerForm.querySelectorAll("input, select, button").forEach(function (el) { el.disabled = true; });
+        const submitLabel = innerForm.querySelector(".chat-form-submit-btn span");
+        if (submitLabel) submitLabel.textContent = "✓ Permintaan Konsultasi Terkirim";
 
         const formattedPhone = "0" + cleanPhone;
+        const safeName = escapeHtml(nameVal);
+        const safeService = escapeHtml(serviceVal);
+        const safeSpecs = escapeHtml(specsVal);
 
         // 1. Post user confirmation message
-        const userMsg = `Saya mengajukan konsultasi untuk ${serviceVal}.\nNama: ${nameVal} · No. WA: ${formattedPhone}`;
+        const userMsg = "Saya mengajukan konsultasi untuk " + serviceVal + ".\nNama: " + nameVal + " · No. WA: " + formattedPhone;
         renderUserMessage(userMsg);
         chatHistory.push({ role: "user", text: userMsg, time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) });
         saveChatHistory(chatHistory);
 
         // 2. Prepare structured WhatsApp link
-        const waText = `Halo Tim Ahli PT Satya Jaya Raharja, saya telah mengisi formulir konsultasi cepat:\n\n• Nama: ${nameVal}\n• Layanan: ${serviceVal}\n• Keterangan / Luas: ${specsVal}\n• No. WhatsApp: ${formattedPhone}\n\nMohon informasi estimasi biaya awal dan jadwal survei lokasi. Terima kasih.`;
+        const waText = "Halo Tim Ahli PT Satya Jaya Raharja, saya telah mengisi formulir konsultasi cepat:\n\n• Nama: " + nameVal + "\n• Layanan: " + serviceVal + "\n• Keterangan / Luas: " + specsVal + "\n• No. WhatsApp: " + formattedPhone + "\n\nMohon informasi estimasi biaya awal dan jadwal survei lokasi. Terima kasih.";
         const waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waText);
 
         // 3. Show typing indicator then bot confirmation
@@ -1123,22 +1138,24 @@
           removeTypingIndicator();
           playCsReplySound();
 
-          const botReplyHtml = `Terima kasih Bpk/Ibu <strong>${nameVal}</strong>! Data permohonan konsultasi Anda telah berhasil kami catat.<br><br>
-          <div class="chat-summary-box">
-            <div class="chat-summary-title">📋 Ringkasan Permintaan Konsultasi</div>
-            <div class="chat-summary-list">
-              <div class="chat-summary-row"><span>Klien:</span> <span>${nameVal}</span></div>
-              <div class="chat-summary-row"><span>Layanan:</span> <span>${serviceVal}</span></div>
-              <div class="chat-summary-row"><span>Detail / Luas:</span> <span>${specsVal}</span></div>
-              <div class="chat-summary-row"><span>WhatsApp:</span> <span>${formattedPhone}</span></div>
-            </div>
-          </div>
-          Tim estimator & project engineer kami siap melanjutkan diskusi dan menjadwalkan kunjungan survei lapangan. Silakan klik tombol di bawah untuk langsung terhubung:`;
+          const botReplyHtml = [
+            'Terima kasih Bpk/Ibu <strong>' + safeName + '</strong>! Data permohonan konsultasi Anda telah kami catat.',
+            '<div class="chat-summary-box">',
+              '<div class="chat-summary-title">📋 Ringkasan Permintaan Konsultasi</div>',
+              '<div class="chat-summary-list">',
+                '<div class="chat-summary-row"><span>Klien</span><span>' + safeName + '</span></div>',
+                '<div class="chat-summary-row"><span>Layanan</span><span>' + safeService + '</span></div>',
+                '<div class="chat-summary-row"><span>Detail / Lokasi</span><span>' + safeSpecs + '</span></div>',
+                '<div class="chat-summary-row"><span>WhatsApp</span><span>' + formattedPhone + '</span></div>',
+              '</div>',
+            '</div>',
+            '<div class="chat-summary-foot">Tim estimator &amp; project engineer kami siap melanjutkan diskusi dan menjadwalkan survei lapangan.</div>'
+          ].join("");
 
           renderBotMessage({
             html: botReplyHtml,
             action: {
-              label: "Kirim Ringkasan ke WhatsApp Tim Ahli (0813 8599 9512) ↗",
+              label: "Lanjutkan ke WhatsApp Tim (0813 8599 9512) ↗",
               url: waUrl
             }
           });
@@ -1147,7 +1164,7 @@
             role: "bot",
             html: botReplyHtml,
             action: {
-              label: "Kirim Ringkasan ke WhatsApp Tim Ahli (0813 8599 9512) ↗",
+              label: "Lanjutkan ke WhatsApp Tim (0813 8599 9512) ↗",
               url: waUrl
             },
             time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
@@ -1162,7 +1179,7 @@
           ]);
 
           // Open WhatsApp directly in new window
-          window.open(waUrl, "_blank");
+          window.open(waUrl, "_blank", "noopener,noreferrer");
         }, 600);
       });
 
