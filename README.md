@@ -10,7 +10,8 @@
   </p>
 
   <p align="center">
-    <a href="https://ptsatyajayaraharja.id/"><img src="https://img.shields.io/badge/Live_Website-ptsatyajayaraharja.id-087b38?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" /></a>
+    <a href="https://raihanprnwd.github.io/PT-SATYA-JAYA-RAHARJA/"><img src="https://img.shields.io/badge/Live_Preview-GitHub_Pages-087b38?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live GitHub Pages" /></a>
+    <a href="https://ptsatyajayaraharja.id/"><img src="https://img.shields.io/badge/Domain_Resmi-ptsatyajayaraharja.id-05632d?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official Domain" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License" /></a>
     <img src="https://img.shields.io/badge/Security-A%2B_Hardened-0da652?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Security Hardened" />
     <img src="https://img.shields.io/badge/Architecture-Vanilla_Performance-f4b825?style=for-the-badge&logo=javascript&logoColor=black" alt="Vanilla Performance" />
@@ -42,8 +43,9 @@
 
 **PT Satya Jaya Raharja (SJR)** adalah perseroan terbatas yang bergerak di bidang kontraktor umum (*general contractor*), konstruksi bangunan gedung, renovasi struktur, serta desain arsitektur interior dan eksterior. Didukung oleh legalitas lengkap (NIB, SBU Konstruksi Gedung Hunian & Perkantoran terverifikasi LPJK/Kementerian PUPR, serta pengesahan Kemenkumham), PT SJR telah berpengalaman melayani proyek institusi pemerintah, korporasi swasta, hingga properti residensial komersial.
 
-- **Legalitas Badan Usaha:** Terdaftar resmi di AHU Kemenkumham & OSS RBA.
-- **Sertifikasi:** SBU Konstruksi Gedung Hunian (BG001) & Konstruksi Gedung Perkantoran (BG002).
+- **Legalitas Badan Usaha:** Terdaftar resmi di AHU Kemenkumham & OSS RBA (NIB `2602260121291`).
+- **Sertifikasi:** SBU LPJK Kualifikasi Gedung Hunian (`BG001`), Perkantoran (`BG002`), & Pendidikan (`BG006`).
+- **Live Preview (GitHub Pages):** [https://raihanprnwd.github.io/PT-SATYA-JAYA-RAHARJA/](https://raihanprnwd.github.io/PT-SATYA-JAYA-RAHARJA/)
 - **Domain Resmi:** [https://ptsatyajayaraharja.id](https://ptsatyajayaraharja.id)
 
 ---
@@ -52,18 +54,19 @@
 
 Website ini dirancang secara *custom-engineered* dengan standar korporat modern untuk menghadirkan kredibilitas tinggi, konversi klien yang optimal, dan performa *ultra-fast loading*.
 
-### 1. 🧭 Corporate Sticky Glassmorphic Navbar & Mobile Drawer
-- **Dynamic Scroll Transition:** Bilah navigasi transparan saat di puncak halaman, lalu bertransisi mulus menjadi efek kaca padat (*glassmorphism* dengan `backdrop-filter: blur(20px)`) dan bayangan dinamis saat digulir ke bawah.
-- **Mega-Dropdown Interaktif:** Menu dropdown sub-layanan konstruksi (Gedung Hunian, Perkantoran, Fasilitas Pendidikan, Renovasi, Desain Interior & Eksterior) dengan deskripsi singkat dan indikator visual.
-- **Mobile Drawer Nav:** Panel drawer samping ramah sentuhan untuk perangkat smartphone, lengkap dengan akordion interaktif dan tombol Call-to-Action langsung.
+### 1. 🧭 Multi-View Hash Navigation, Sticky Navbar & Mobile Drawer
+- **Tampilan Terpisah Per Menu Navbar:** Navigasi berbasis hash (`#beranda`, `#tentang`, `#layanan`, `#pengalaman`, `#legalitas`, `#kontak`) memisahkan setiap halaman secara instan tanpa reload.
+- **Dropdown Layanan Terkategorisasi:** Sub-menu langsung memfilter layanan (*Konstruksi Hunian*, *Gedung & Komersial*, *Renovasi & Rehab*, *Interior & Eksterior*, *Paket Desain Jasa Perencanaan*, dan *Skema Tahapan Pembayaran*).
+- **Mobile Drawer Nav:** Panel drawer samping responsif lengkap dengan akordion sub-layanan dan tombol Call-to-Action WhatsApp.
 
-### 2. 🏛️ Blueprint Hero Section & Trust Builder Bar
-- **Latar Belakang Arsitektural:** Mengombinasikan ilustrasi struktur teknik (*blueprint grid overlay*) dengan kontras visual korporat yang kokoh.
-- **Dual Call-to-Action (CTA):** Tombol utama *"Konsultasi Proyek Gratis"* dan tombol sekunder *"Unduh Company Profile (PDF)"*.
-- **Live Achievement Bar:** Bar metrik pencapaian (Proyek Selesai, Kepuasan Klien 99.8%, Tim Ahli Bersertifikat, dan Pengalaman Konstruksi) sebagai pembangun kepercayaan instan (*instant trust builder*).
+### 2. 🏛️ Beranda Korporat & Showcase Terpadu
+- **Diagonal Split Hero & Intro Perusahaan:** Hero diagonal putih–hijau lembut dilengkapi pengenalan *Tentang Perusahaan* (*Konsultatif*, *Responsif*, *Berani bersaing*).
+- **Ringkasan Layanan, Tahap Kerja Sama & Proyek Pilihan:** Menyajikan 4 kategori keahlian utama, 4 *Tahap Kerja Sama Pekerjaan Bersama PT SJR*, 3 proyek pilihan, serta banner CTA konsultasi.
 
-### 3. 🛠️ Bento Grid Construction Services
-- Tata letak *Bento Grid* responsif menampilkan 6 pilar layanan utama dengan kartu visual definisi tinggi, efek elevasi halus (*subtle hover lift*), dan tombol penunjuk konsultasi spesifik per kategori.
+### 3. 🛠️ Layanan Konstruksi, Paket Desain Jasa Perencanaan & Skema Pembayaran
+- **9 Layanan Konstruksi Terfilter:** Katalog layanan interaktif dengan filter kategori instan di desktop, tablet, dan mobile.
+- **Paket Desain Jasa Perencanaan:** 3 pilihan paket harga per m² (**IDR 30,000**, **IDR 50,000**, **IDR 75,000**) mencakup Render 3D Fasad, Gambar Arsitektur/Struktur/MEP, RAB, bonus 3D Interior, dan fasilitas revisi hingga 3x.
+- **Skema Tahapan Pembayaran Konstruksi:** Rincian termin transparan sesuai SPK (**30%** DP & Mobilisasi → **30%** Progres Fisik 50% → **35%** Progres Fisik 95% → **5%** Retensi & Masa Pemeliharaan).
 
 ### 4. 💬 Interactive Live Chat & In-Chat Smart Consultation Form
 - **Floating Action Button (FAB):** Tombol chat melayang di pojok kanan bawah dengan animasi *pulse ring* online dan badge notifikasi.
@@ -79,12 +82,11 @@ Website ini dirancang secara *custom-engineered* dengan standar korporat modern 
 - Galeri interaktif lengkap memuat 25 halaman dokumen Company Profile PT Satya Jaya Raharja, mencakup Akta Pendirian, SK Menkumham, SBU Hunian & Perkantoran, NPWP, NIB, Struktur Organisasi, dan Peralatan Kerja.
 - Navigasi mulus dengan tombol panah (*prev/next*), keyboard shortcut (`ArrowLeft`, `ArrowRight`, `Escape`), dan kontrol responsif.
 
-### 7. 🎬 Project Experience Gallery & Video Showcase
-- Dokumentasi video langsung proyek pembangunan (misal: *Pembangunan Rumah Kos 2 Lantai*) dengan pemutar terintegrasi.
-- Galeri foto progres lapangan komprehensif mulai dari struktur besi beton, pemasangan rangka atap, hingga tahap penyelesaian akhir (*finishing*).
+### 7. 🎬 Project Experience Gallery & 25-Video Showcase
+- Galeri **25 video dokumentasi lapangan** dengan filter kategori (*Semua*, *Konstruksi Baru*, *Struktur & Cor*, *Renovasi & Finishing*), pagination *Muat Lebih Banyak*, dan video lightbox modal.
 
-### 8. 🤝 Infinite Partner & Client Logo Marquee
-- Barisan logo klien dan mitra institusional ternama (Korlantas Polri, Skadron Udara TNI AU, SPN Polda Metro Jaya, Yayasan Yasarini, PT Berlian Cipta Boga, dll.) yang berjalan otomatis tanpa jeda (*infinite CSS marquee*).
+### 8. 🤝 Halaman Tentang Kami Lengkap
+- Menggabungkan Profil Perusahaan, Visi-Misi & Budaya Kerja, bagan **Struktur Organisasi** modern, inventaris **Fasilitas & Peralatan Kerja Mandiri**, **Klien & Mitra Kami** (*infinite logo marquee*), serta peta **Lokasi Kantor**.
 
 ---
 
@@ -106,9 +108,8 @@ Proyek ini dibangun tanpa *heavy framework* (Zero Dependencies) demi menjamin st
 
 ```text
 PT-SATYA-JAYA-RAHARJA/
-├── .gitignore                    # Berkas pengecualian Git (node_modules, zip, env)
-├── .htaccess                     # Konfigurasi keamanan Apache, header, SSL, kompresi
-├── .user.ini                     # Konfigurasi PHP server cPanel
+├── .gitignore                    # Berkas pengecualian Git (node_modules, zip, env, lokal)
+├── .htaccess                     # Konfigurasi keamanan Apache, DirectoryIndex, SSL, kompresi
 ├── LICENSE                       # Lisensi resmi proyek (MIT License)
 ├── README.md                     # Dokumentasi komprehensif proyek
 ├── index.html                    # Halaman landing utama terintegrasi
