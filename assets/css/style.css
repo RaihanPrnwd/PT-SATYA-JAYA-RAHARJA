@@ -7259,3 +7259,46 @@ body {
   }
 }
 
+/* Classic Hero Top Framing for Beranda */
+.beranda-page .hero {
+  border-bottom: 0;
+}
+
+.beranda-page .home-services-band {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.hero-photo.hero-photo-clean {
+  min-height: 0;
+  height: auto;
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(16, 44, 27, 0.12);
+}
+
+.hero-photo.hero-photo-clean img {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .beranda-page .hero-grid {
+    padding: 36px 0 34px;
+  }
+
+  .hero-photo.hero-photo-clean {
+    padding: 8px;
+    border-radius: 20px;
+  }
+
+  .hero-photo.hero-photo-clean img {
+    border-radius: 14px;
+  }
+}
+
